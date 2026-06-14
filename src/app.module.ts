@@ -1,6 +1,10 @@
 import { Module } from '@nestjs/common';
-import { UsersModule } from './users/users.module';
-import { AuthModule } from './auth/auth.module';
+import { HealthController } from './app.controller';  
+import { HealthService } from './app.service';
+import { 
+  UsersModule,
+  AuthModule
+} from './modules/index';
 import { DrizzleModule } from './db/drizzle.module';
 
 @Module({
