@@ -9,5 +9,7 @@ import { DrizzleModule } from './db/drizzle.module';
 
 @Module({
   imports: [DrizzleModule, UsersModule, AuthModule],
+  controllers: [HealthController],
+  providers: [HealthService]
 })
 export class AppModule {}
