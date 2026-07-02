@@ -1,7 +1,14 @@
-import { Controller, Get, Post, Body } from '@nestjs/common';
-import { fail, success } from './middlewares/index';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  BadRequestException,
+} from '@nestjs/common';
+import { Public, success } from '@middlewares/index';
 import { HealthService } from './app.service';
 
+@Public()
 @Controller('health')
 export class HealthController {
   constructor(private readonly healthService: HealthService) {}
@@ -12,7 +19,7 @@ export class HealthController {
   }
 
   @Post()
-  healthMessage(@Body() input: {message: string}) {
-    return fail(this.healthService.healthMessage(input));
+  healthMessage(@Body() input: { message: string }) {
+    throw new BadRequestException(this.healthService.healthMessage(input));
   }
 }
