@@ -17,5 +17,5 @@ export const tblAuthCodes = pgTable(
   (table) => [index('tbl_auth_codes_user_id_idx').on(table.userId)],
 );
 
-export type TblAuthCode = typeof tblAuthCodes.$inferSelect;
-export type NewTblAuthCode = typeof tblAuthCodes.$inferInsert;
+export type getTblAuthCode = typeof tblAuthCodes.$inferSelect;
+export type insertTblAuthCode = typeof tblAuthCodes.$inferInsert;
