@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { DrizzleService } from '@db/drizzle.service';
-import { and, eq } from 'drizzle-orm';
+import { and, eq, isNull } from 'drizzle-orm';
 import { 
     InsertTblAuthCode,
     tblUsers,
@@ -42,8 +42,24 @@ export class AuthRepository {
                     eq(tblAuthCodes.phoneNumber, input.phoneNumber),
                     eq(tblAuthCodes.codeHash, input.otp),
                     eq(tblAuthCodes.purpose, input.purpose),
+                    isNull(tblAuthCodes.verifiedAt),
                 )
             )
+        
+        if(authSession) {
+            await this.dbService.db
+            .update(tblAuthCodes)
+            .set({
+                verifiedAt: new Date(),
+            })
+            .where(
+                and(
+                    eq(tblAuthCodes.id, authSession.authId),
+
+                )
+            )
+        }
+        
         return authSession;
     }
 

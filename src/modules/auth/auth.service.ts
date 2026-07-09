@@ -1,5 +1,4 @@
-import { Injectable } from '@nestjs/common';
-import { NotFoundException } from '@nestjs/common';
+import { Injectable,NotFoundException } from '@nestjs/common';
 import { AuthRepository } from './auth.repository';
 import { 
   SendOtpInput, 
