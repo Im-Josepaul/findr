@@ -6,7 +6,7 @@ import { tblAuthCodes } from './tblAuthCodes';
 export const tblUserSessions = pgTable(
   'tbl_user_sessions',
   {
-    sessionId: uuid('session_id')
+    sessionId: uuid('id')
       .defaultRandom()
       .primaryKey(),
 
@@ -23,14 +23,6 @@ export const tblUserSessions = pgTable(
 
     refreshTokenHash: text('refresh_token_hash')
       .notNull(),
-
-    accessTokenJti: varchar('access_token_jti', {
-      length: 100,
-    }),
-
-    refreshTokenJti: varchar('refresh_token_jti', {
-      length: 100,
-    }),
 
     expiresAt: timestamp('expires_at', {
       withTimezone: true,
