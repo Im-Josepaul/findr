@@ -1,7 +1,5 @@
 import {
   index,
-  integer,
-  pgEnum,
   pgTable,
   text,
   timestamp,
@@ -9,13 +7,6 @@ import {
   varchar,
 } from 'drizzle-orm/pg-core';
 import { tblUsers } from '../users/tblUsers';
-
-export const authPurposeEnum = pgEnum('auth_purpose', [
-  'LOGIN',
-  'SIGNUP',
-  'VERIFY_PHONE',
-  'RESET_PASSWORD',
-]);
 
 export const tblAuthCodes = pgTable(
   'tbl_auth_codes',
@@ -30,7 +21,7 @@ export const tblAuthCodes = pgTable(
       length: 20,
     }).notNull(),
 
-    purpose: authPurposeEnum('purpose').notNull(),
+    purpose: varchar('purpose').notNull(),
 
     codeHash: text('code_hash').notNull(),
 
