@@ -12,9 +12,9 @@ export const tblUsers = pgTable(
   {
     id: uuid('id').defaultRandom().primaryKey(),
     name: varchar('name', { length: 160 }).notNull(),
-    email: varchar('email', { length: 255 }).notNull(),
-    phone: varchar('phone', { length: 20 }),
-    passwordHash: text('password_hash').notNull(),
+    email: varchar('email', { length: 255 }),
+    phone: varchar('phone', { length: 20 }).notNull(),
+    passwordHash: text('password_hash'),
     createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
   },
