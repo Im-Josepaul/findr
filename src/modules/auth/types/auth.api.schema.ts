@@ -5,3 +5,9 @@ export const sendOtpInputSchema = z.object({
   userId: z.uuid().optional(),
 });
 export type SendOtpInput = z.infer<typeof sendOtpInputSchema>;
+
+export const verifyOtpInputSchema = z.object({
+  phoneNumber: z.string(),
+  otp: z.string()
+});
+export type VerifyOtpInput = z.infer<typeof verifyOtpInputSchema>;

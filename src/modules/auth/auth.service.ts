@@ -1,7 +1,11 @@
 import { Injectable } from '@nestjs/common';
 import { NotFoundException } from '@nestjs/common';
 import { AuthRepository } from './auth.repository';
-import { SendOtpInput } from './types/index';
+import { 
+  SendOtpInput, 
+  VerifyOtpInput,
+  AuthPurpose
+} from './types/index';
 
 @Injectable()
 export class AuthService {
@@ -26,5 +30,18 @@ export class AuthService {
       throw new NotFoundException('Failed to register OTP. Try again later.');
     }
     return result;
+  }
+
+  async verifyOtp(input: VerifyOtpInput) {
+    const authSession = await this.authRepository.verifyOtp({
+      phoneNumber: input.phoneNumber,
+      otp: input.otp,
+      purpose: AuthPurpose.LOGIN
+    });
+
+    if(!authSession) {
+      throw new NotFoundException('Invalid OTP');
+    }
+    return authSession;
   }
 }

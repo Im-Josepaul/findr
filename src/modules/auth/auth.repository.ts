@@ -1,12 +1,15 @@
 import { Injectable } from '@nestjs/common';
 import { DrizzleService } from '@db/drizzle.service';
-import { eq } from 'drizzle-orm';
+import { and, eq } from 'drizzle-orm';
 import { 
     InsertTblAuthCode,
     tblUsers,
     tblAuthCodes
 } from '@db/schema/index';
-import {SendOtpInput} from './types/index';
+import {
+    SendOtpInput,
+    VerifyOtpDB
+} from './types/index';
 
 @Injectable()
 export class AuthRepository {
@@ -26,6 +29,22 @@ export class AuthRepository {
                 authId: tblAuthCodes.id,
             });
         return result;
+    }
+
+    async verifyOtp(input: VerifyOtpDB){
+        const [authSession] = await this.dbService.db
+            .select({
+                authId: tblAuthCodes.id,
+            })
+            .from(tblAuthCodes)
+            .where(
+                and(
+                    eq(tblAuthCodes.phoneNumber, input.phoneNumber),
+                    eq(tblAuthCodes.codeHash, input.otp),
+                    eq(tblAuthCodes.purpose, input.purpose),
+                )
+            )
+        return authSession;
     }
 
     async getUserByPhoneNumber(input: SendOtpInput){
