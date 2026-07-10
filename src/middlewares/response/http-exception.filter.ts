@@ -6,9 +6,12 @@ import {
   HttpStatus,
 } from '@nestjs/common';
 import { Response } from 'express';
+import { Logger } from '@nestjs/common';
 
 @Catch()
 export class HttpExceptionFilter implements ExceptionFilter {
+  private readonly logger = new Logger(HttpExceptionFilter.name);
+
   catch(exception: unknown, host: ArgumentsHost): void {
     const ctx = host.switchToHttp();
     const response = ctx.getResponse<Response>();
@@ -20,6 +23,7 @@ export class HttpExceptionFilter implements ExceptionFilter {
       statusCode = exception.getStatus();
       message = this.getExceptionMessage(exception);
     }
+    this.logger.error(`HTTP Exception: `,exception);
 
     response.status(statusCode).json({
       success: false,

@@ -1,12 +1,7 @@
 import { Injectable } from '@nestjs/common';
-import { CreateUserDto } from './dto/user.api.schema';
-import { UpdateUserDto } from './dto/user.db.schema';
 
 @Injectable()
 export class UsersService {
-  create(createUserDto: CreateUserDto) {
-    return 'This action adds a new user';
-  }
 
   findAll() {
     return `This action returns all users`;
@@ -14,10 +9,6 @@ export class UsersService {
 
   findOne(id: number) {
     return `This action returns a #${id} user`;
-  }
-
-  update(id: number, updateUserDto: UpdateUserDto) {
-    return `This action updates a #${id} user`;
   }
 
   remove(id: number) {

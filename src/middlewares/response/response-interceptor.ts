@@ -18,8 +18,8 @@ export class ResponseInterceptor implements NestInterceptor {
 
         return {
           success: true,
-          message: body.message ?? 'Request completed successfully',
-          data: body.data
+          data: body.data,
+          message: body.message ?? 'Request completed successfully'
         };
       }),
     );

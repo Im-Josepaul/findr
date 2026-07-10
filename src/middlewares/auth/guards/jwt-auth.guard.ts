@@ -12,7 +12,7 @@ import {
   JwtPayload,
 } from '../interfaces/jwt-payload.interface';
 
-loadEnv({ path: 'src/.env.development.local' });
+loadEnv({ path: '.env.development.local' });
 
 @Injectable()
 export class JwtAuthGuard implements CanActivate {
