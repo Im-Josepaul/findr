@@ -1,4 +1,4 @@
-import { Controller, Post, Body } from '@nestjs/common';
+import { Controller, Get, Post, Body } from '@nestjs/common';
 import { success, Public } from '@middlewares/index';
 import { AuthService } from './service/auth.service';
 import {
@@ -39,5 +39,14 @@ export class AuthController {
 
     const result = await this.authService.login(input);
     return success(result,'User Login successful',200);
+  }
+
+  @Public()
+  @Get('get-otp')
+  async getOtp(@Body() body: SendOtpInput) {
+    const input = sendOtpInputSchema.parse(body);
+    
+    const result = await this.authService.getOtpForLogin(input);
+    return success(result,'Otp for login fetched',200);
   }
 }

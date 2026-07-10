@@ -19,3 +19,9 @@ const getSessionByIdDBInputSchema = z.object({
   purpose: z.enum(AuthPurpose)
 })
 export type GetSessionByIdDBInput = z.infer<typeof getSessionByIdDBInputSchema>
+
+const getOtpDBInputSchema = z.object({
+  phoneNumber: z.string(),
+  userId: z.uuid().optional(),
+});
+export type GetOtpDBInput = z.infer<typeof getOtpDBInputSchema>;

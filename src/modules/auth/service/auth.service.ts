@@ -83,4 +83,10 @@ export class AuthService {
 
     return session;
   }
+
+  async getOtpForLogin(input: SendOtpInput){
+    const otp = await this.authRepository.getOtpForLogin(input);
+
+    return otp.authCode;
+  }
 }
