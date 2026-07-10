@@ -4,8 +4,11 @@ import { DrizzleModule } from '@db/drizzle.module';
 import { 
   AuthController,
   AuthService,
-  AuthRepository
+  AuthRepository,
+  SessionService,
+  SessionRepository
 } from './index';
+import { UserRepository } from '../users/index'
 
 @Module({
   imports: [
@@ -13,7 +16,7 @@ import {
     DrizzleModule
   ],
   controllers: [AuthController],
-  providers: [AuthService, AuthRepository],
+  providers: [AuthService, AuthRepository, UserRepository, SessionService, SessionRepository],
   exports: [JwtModule],
 })
 export class AuthModule {}

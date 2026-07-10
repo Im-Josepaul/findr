@@ -1,3 +1,5 @@
 export * from './auth.controller';
-export * from './auth.service';
-export * from './auth.repository';
+export * from './service/auth.service';
+export * from './repository/auth.repository';
+export * from './service/auth-helper.service';
+export * from './repository/auth-helper.repository';

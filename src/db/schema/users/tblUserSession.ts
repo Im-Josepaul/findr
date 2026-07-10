@@ -1,7 +1,7 @@
 import {index, pgTable, text, timestamp, uuid, varchar} from 'drizzle-orm/pg-core';
 
-import { tblUsers } from '../users/tblUsers';
-import { tblAuthCodes } from './tblAuthCodes';
+import { tblUsers } from './tblUsers';
+import { tblAuthCodes } from '../auth/tblAuthCodes';
 
 export const tblUserSessions = pgTable(
   'tbl_user_sessions',

@@ -1,8 +1,14 @@
 import { Controller, Post, Body } from '@nestjs/common';
 import { success, Public } from '@middlewares/index';
-import { AuthService } from './auth.service';
-import { sendOtpInputSchema, verifyOtpInputSchema } from './types/index';
-import type {SendOtpInput, VerifyOtpInput} from './types/index';
+import { AuthService } from './service/auth.service';
+import {
+  sendOtpInputSchema, 
+  verifyOtpInputSchema,
+  loginInputSchema,
+  type SendOtpInput, 
+  type VerifyOtpInput, 
+  type LoginInput
+} from './types/index';
 
 @Controller('auth')
 export class AuthController {
@@ -24,5 +30,14 @@ export class AuthController {
 
     const result = await this.authService.verifyOtp(input);
     return success(result,'OTP verified successfully',200);
+  }
+
+  @Public()
+  @Post('login')
+  async login(@Body() body: LoginInput) {
+    const input = loginInputSchema.parse(body);
+
+    const result = await this.authService.login(input);
+    return success(result,'User Login successful',200);
   }
 }

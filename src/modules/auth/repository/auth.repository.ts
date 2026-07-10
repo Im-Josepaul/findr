@@ -1,15 +1,11 @@
 import { Injectable } from '@nestjs/common';
 import { DrizzleService } from '@db/drizzle.service';
-import { and, eq, isNull } from 'drizzle-orm';
+import { and, eq, isNull, isNotNull } from 'drizzle-orm';
 import { 
     InsertTblAuthCode,
-    tblUsers,
     tblAuthCodes
 } from '@db/schema/index';
-import {
-    SendOtpInput,
-    VerifyOtpDB
-} from './types/index';
+import { GetSessionByIdDBInput, VerifyOtpDBInput } from '../types/index';
 
 @Injectable()
 export class AuthRepository {
@@ -31,7 +27,7 @@ export class AuthRepository {
         return result;
     }
 
-    async verifyOtp(input: VerifyOtpDB){
+    async verifyOtp(input: VerifyOtpDBInput){
         const [authSession] = await this.dbService.db
             .select({
                 authId: tblAuthCodes.id,
@@ -63,16 +59,24 @@ export class AuthRepository {
         return authSession;
     }
 
-    async getUserByPhoneNumber(input: SendOtpInput){
-        const [user] = await this.dbService.db
+    async getSessionById(input: GetSessionByIdDBInput) {
+        const [authSession] = await this.dbService.db
             .select({
-                id: tblUsers.id,
-                name: tblUsers.name,
-                phone: tblUsers.phone,
+                authId: tblAuthCodes.id,
+                phoneNumber: tblAuthCodes.phoneNumber,
+                userId: tblAuthCodes.userId,
+                expiresAt: tblAuthCodes.expiresAt
             })
-            .from(tblUsers)
-            .where(eq(tblUsers.phone, input.phoneNumber))
+            .from(tblAuthCodes)
+            .where(
+                and(
+                    eq(tblAuthCodes.id, input.authId),
+                    eq(tblAuthCodes.purpose, input.purpose),
+                    isNull(tblAuthCodes.consumedAt),
+                    isNotNull(tblAuthCodes.verifiedAt)
+                )
+            )
             .limit(1);
-        return user;
+        return authSession;
     }
 }
