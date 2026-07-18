@@ -35,4 +35,10 @@ fi
 
 sudo -u "$TARGET_USER" "$SCRIPT_DIR/setup-node.sh"
 
+echo "Installation of cloudflare started..."
+
+"$SCRIPT_DIR/setup-cloudflare.sh"
+
+echo "Installation of cloudflare completed."
+
 echo "Basic server setup completed successfully."
