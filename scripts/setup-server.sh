@@ -17,10 +17,11 @@ apt-get install -y \
     build-essential \
     curl
 
-echo "Installing PostgreSQL..."
+echo "Installation of PostgreSQL server started..."
 
 "$SCRIPT_DIR/setup-postgres.sh"
 
+echo "Installation of PostgreSQL server completed."
 echo "Installing Node.js..."
 
 # setup-node.sh must run as the actual application user,

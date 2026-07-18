@@ -20,9 +20,9 @@ set -a
 source "$ENV_FILE"
 set +a
 
-: "${DB_USER:?DB_USER is not set}"
-: "${DB_NAME:?DB_NAME is not set}"
-: "${DB_PASSWORD:?DB_PASSWORD is not set}"
+: "${POSTGRES_USER:?POSTGRES_USER is not set}"
+: "${POSTGRES_DB:?POSTGRES_DB is not set}"
+: "${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is not set}"
 
 echo "Installing PostgreSQL..."
 
@@ -34,12 +34,12 @@ apt-get install -y \
 
 systemctl enable --now postgresql
 
-echo "Creating PostgreSQL role: $DB_USER"
+echo "Creating PostgreSQL role: $POSTGRES_USER"
 
 sudo -u postgres psql \
     -v ON_ERROR_STOP=1 \
-    -v db_user="$DB_USER" \
-    -v db_password="$DB_PASSWORD" <<'SQL'
+    -v db_user="$POSTGRES_USER" \
+    -v db_password="$POSTGRES_PASSWORD" <<'SQL'
 DO $$
 BEGIN
     IF NOT EXISTS (
@@ -58,17 +58,17 @@ echo "Synchronizing PostgreSQL role password..."
 
 sudo -u postgres psql \
     -v ON_ERROR_STOP=1 \
-    -v db_user="$DB_USER" \
-    -v db_password="$DB_PASSWORD" <<'SQL'
+    -v db_user="$POSTGRES_USER" \
+    -v db_password="$POSTGRES_PASSWORD" <<'SQL'
 ALTER ROLE :"db_user" PASSWORD :'db_password';
 SQL
 
-echo "Creating database: $DB_NAME"
+echo "Creating database: $POSTGRES_DB"
 
 sudo -u postgres psql \
     -v ON_ERROR_STOP=1 \
-    -v db_name="$DB_NAME" \
-    -v db_user="$DB_USER" <<'SQL'
+    -v db_name="$POSTGRES_DB" \
+    -v db_user="$POSTGRES_USER" <<'SQL'
 SELECT format(
     'CREATE DATABASE %I OWNER %I',
     :'db_name',
@@ -84,8 +84,8 @@ echo "Granting database privileges..."
 
 sudo -u postgres psql \
     -v ON_ERROR_STOP=1 \
-    -v db_name="$DB_NAME" \
-    -v db_user="$DB_USER" <<'SQL'
+    -v db_name="$POSTGRES_DB" \
+    -v db_user="$POSTGRES_USER" <<'SQL'
 GRANT ALL PRIVILEGES ON DATABASE :"db_name" TO :"db_user";
 SQL
 
