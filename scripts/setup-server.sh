@@ -35,10 +35,10 @@ fi
 
 sudo -u "$TARGET_USER" "$SCRIPT_DIR/setup-node.sh"
 
-echo "Installation of cloudflare started..."
+echo "Installation of ngrok started..."
 
-"$SCRIPT_DIR/setup-cloudflare.sh"
+"$SCRIPT_DIR/setup-ngrok.sh"
 
-echo "Installation of cloudflare completed."
+echo "Installation of ngrok completed."
 
 echo "Basic server setup completed successfully."
