@@ -40,18 +40,11 @@ sudo -u postgres psql \
     -v ON_ERROR_STOP=1 \
     -v db_user="$POSTGRES_USER" \
     -v db_password="$POSTGRES_PASSWORD" <<'SQL'
-DO $$
-BEGIN
-    IF NOT EXISTS (
-        SELECT FROM pg_catalog.pg_roles
-        WHERE rolname = :'db_user'
-    ) THEN
-        CREATE ROLE :"db_user"
-            LOGIN
-            PASSWORD :'db_password';
-    END IF;
-END
-$$;
+SELECT format('CREATE ROLE %I LOGIN PASSWORD %L', :'db_user', :'db_password')
+WHERE NOT EXISTS (
+    SELECT FROM pg_catalog.pg_roles
+    WHERE rolname = :'db_user'
+)\gexec
 SQL
 
 echo "Synchronizing PostgreSQL role password..."
