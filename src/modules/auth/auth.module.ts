@@ -8,15 +8,16 @@ import {
   SessionService,
   SessionRepository
 } from './index';
-import { UserRepository } from '../users/index'
+import { UsersModule } from '../users/index'
 
 @Module({
   imports: [
     JwtModule.register({}),
-    DrizzleModule
+    DrizzleModule,
+    UsersModule
   ],
   controllers: [AuthController],
-  providers: [AuthService, AuthRepository, UserRepository, SessionService, SessionRepository],
+  providers: [AuthService, AuthRepository, SessionService, SessionRepository],
   exports: [JwtModule],
 })
 export class AuthModule {}
