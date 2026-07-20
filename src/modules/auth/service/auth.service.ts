@@ -1,6 +1,6 @@
 import { Injectable,NotFoundException } from '@nestjs/common';
 import { AuthRepository } from '../repository/auth.repository';
-import { UserRepository } from '../../users/index';
+import { UsersService } from '../../users/index';
 import { SessionService } from './auth-helper.service'
 import { 
   SendOtpInput, 
@@ -13,12 +13,12 @@ import {
 export class AuthService {
   constructor(
     private readonly authRepository: AuthRepository,
-    private readonly userRepository: UserRepository,
+    private readonly userService: UsersService,
     private readonly sessionService: SessionService
   ) {}
 
   async sendOtp(input: SendOtpInput) {
-    const userDetails = await this.userRepository.getUserByPhoneNumber(input);
+    const userDetails = await this.userService.getUserByNumber(input);
     if(!userDetails) {
       throw new NotFoundException('User not found');
     }
@@ -64,7 +64,7 @@ export class AuthService {
       throw new NotFoundException('Session expired. Please request a new OTP');
     }
 
-    const userDetails = await this.userRepository.getUserByPhoneNumber({
+    const userDetails = await this.userService.getUserByNumber({
       phoneNumber: authSession.phoneNumber,
       ...(authSession.userId && {userId: authSession.userId})
     });
