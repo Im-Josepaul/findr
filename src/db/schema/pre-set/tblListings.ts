@@ -5,6 +5,7 @@ import {
   timestamp,
   uuid,
   varchar,
+  integer
 } from 'drizzle-orm/pg-core';
 import { tblCategories } from './tblCategories';
 import { tblUsers } from '../users/tblUsers';
@@ -12,11 +13,11 @@ import { tblUsers } from '../users/tblUsers';
 export const tblListings = pgTable(
   'tbl_listings',
   {
-    id: uuid('id').defaultRandom().primaryKey(),
+    id: integer('id').generatedAlwaysAsIdentity().primaryKey(),
     ownerUserId: uuid('owner_user_id').references(() => tblUsers.id, {
       onDelete: 'set null',
     }),
-    categoryId: uuid('category_id').references(() => tblCategories.id, {
+    categoryId: integer('category_id').references(() => tblCategories.id, {
       onDelete: 'set null',
     }),
     title: varchar('title', { length: 180 }).notNull(),

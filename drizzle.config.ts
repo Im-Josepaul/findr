@@ -6,7 +6,7 @@ const databaseUrl = process.env.DATABASE_URL;
 if(!databaseUrl) {
   throw new Error('Database Credentials not found.');
 }
-console.log('Database url: ', databaseUrl);
+
 
 export default defineConfig({
   schema: 'src/db/schema/**/*.ts',
