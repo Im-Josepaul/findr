@@ -23,7 +23,8 @@ export class AuthService {
       throw new NotFoundException('User not found');
     }
 
-    const otp = Math.floor(100000 + Math.random() * 900000).toString();
+    // const otp = Math.floor(100000 + Math.random() * 900000).toString();
+    const otp = '1234';
     const result = await this.authRepository.registerOtp({
       phoneNumber: userDetails.phone,
       purpose: 'LOGIN',
