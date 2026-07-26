@@ -40,16 +40,18 @@ export class JwtAuthGuard implements CanActivate {
 
     try {
       const payload = await this.jwtService.verifyAsync<JwtPayload>(token, {
-        secret: process.env.JWT_SECRET_ENV_KEY ?? process.env.DEFAULT_JWT_SECRET,
+        // Access tokens are issued with this secret in SessionService.
+        // Supplying it here also prevents refresh tokens from authenticating API calls.
+        secret: process.env.JWT_ACCESS_SECRET_KEY,
       });
 
-      if (!payload.sub || !payload.sessionId) {
+      if (!payload.sub) {
         throw new UnauthorizedException('Invalid bearer token payload');
       }
 
       request.user = {
         userId: payload.sub,
-        sessionId: payload.sessionId,
+        phone: payload.phone,
       };
     } catch {
       throw new UnauthorizedException('Invalid bearer token');
@@ -61,7 +63,14 @@ export class JwtAuthGuard implements CanActivate {
   private extractTokenFromHeader(
     request: AuthenticatedRequest,
   ): string | undefined {
-    const [type, token] = request.headers.authorization?.split(' ') ?? [];
-    return type?.toLowerCase() === 'bearer' ? token : undefined;
+    const authorization = request.headers.authorization;
+    if (!authorization) {
+      return undefined;
+    }
+
+    const [type, token, ...extra] = authorization.trim().split(/\s+/);
+    return type?.toLowerCase() === 'bearer' && token && extra.length === 0
+      ? token
+      : undefined;
   }
 }
