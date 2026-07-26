@@ -5,7 +5,8 @@ import { LookupRepository } from './lookup.repository';
 export class LookupService {
   constructor(private readonly lookupRepository: LookupRepository) {}
 
-  getCategories() {
-    return this.lookupRepository.getCategories();
+  async getCategories() {
+    const result = await this.lookupRepository.getCategories();
+    return result;
   }
 }

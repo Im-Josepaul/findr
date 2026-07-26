@@ -7,7 +7,7 @@ export class LookupController {
   constructor(private readonly lookupService: LookupService) {}
 
   @Get('categories')
-  getCategories() {
-    success(this.lookupService.getCategories());
+  async getCategories() {
+    return success(await this.lookupService.getCategories());
   }
 }
