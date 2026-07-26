@@ -6,12 +6,12 @@ export interface AuthenticatedRequest extends Request {
 
 export interface JwtPayload {
   sub: string;
-  sessionId: string;
+  phone: string;
   iat?: number;
   exp?: number;
 }
 
 export interface AuthenticatedUser {
   userId: string;
-  sessionId: string;
+  phone: string;
 }
