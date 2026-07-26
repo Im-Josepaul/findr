@@ -5,6 +5,7 @@ import {
   timestamp,
   uuid,
   varchar,
+  integer
 } from 'drizzle-orm/pg-core';
 import { tblListings } from '../pre-set/tblListings';
 
@@ -12,7 +13,7 @@ export const tblListingLocations = pgTable(
   'tbl_listing_locations',
   {
     id: uuid('id').defaultRandom().primaryKey(),
-    listingId: uuid('listing_id')
+    listingId: integer('listing_id')
       .notNull()
       .references(() => tblListings.id, { onDelete: 'cascade' }),
     addressLine: varchar('address_line', { length: 255 }),
