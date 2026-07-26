@@ -8,7 +8,7 @@ import {
 } from './modules/index';
 import { DrizzleModule } from './db/drizzle.module';
 import { JwtAuthGuard } from './middlewares';
-import { LookupModule } from './lookup/lookup.module';
+import { LookupModule } from './modules/lookup/lookup.module';
 
 @Module({
   imports: [DrizzleModule, UsersModule, AuthModule, LookupModule],
