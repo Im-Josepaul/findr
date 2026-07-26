@@ -8,9 +8,10 @@ import {
 } from './modules/index';
 import { DrizzleModule } from './db/drizzle.module';
 import { JwtAuthGuard } from './middlewares';
+import { LookupModule } from './lookup/lookup.module';
 
 @Module({
-  imports: [DrizzleModule, UsersModule, AuthModule],
+  imports: [DrizzleModule, UsersModule, AuthModule, LookupModule],
   controllers: [HealthController],
   providers: [
     HealthService,
