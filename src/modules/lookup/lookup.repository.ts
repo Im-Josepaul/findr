@@ -7,7 +7,7 @@ export class LookupRepository {
     constructor(private readonly dbService: DrizzleService) {}
 
     async getCategories(){
-        const [categories] = await this.dbService.db
+        const categories = await this.dbService.db
             .select({
                 id: tblCategories.id,
                 name: tblCategories.name,
