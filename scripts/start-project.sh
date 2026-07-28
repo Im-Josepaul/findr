@@ -35,7 +35,11 @@ npm run db:migrate
 
 echo "Starting NestJS application..."
 
-npm run start:dev &
+npm run build
+
+pm2 delete findr || true
+
+pm2 start npm --name findr -- run start:prod
 
 echo "Starting ngrok tunnel..."
 
