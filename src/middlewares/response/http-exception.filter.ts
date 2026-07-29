@@ -7,6 +7,7 @@ import {
 } from '@nestjs/common';
 import { Response } from 'express';
 import { Logger } from '@nestjs/common';
+import { ZodError } from 'zod';
 
 @Catch()
 export class HttpExceptionFilter implements ExceptionFilter {
@@ -18,16 +19,23 @@ export class HttpExceptionFilter implements ExceptionFilter {
 
     let statusCode = HttpStatus.INTERNAL_SERVER_ERROR;
     let message = 'Internal server error';
+    let errors
 
     if (exception instanceof HttpException) {
       statusCode = exception.getStatus();
       message = this.getExceptionMessage(exception);
     }
-    this.logger.error(`HTTP Exception: `,exception);
-
+    if (exception instanceof ZodError) {
+      statusCode = 400;
+      message = 'Validation Failed'
+      errors = exception.issues
+    }
+    
+    this.logger.error(`An error occured: `,exception);
     response.status(statusCode).json({
       success: false,
-      message
+      message,
+      ...(errors && { error: errors })
     });
   }
 
