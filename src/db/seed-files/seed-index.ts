@@ -1,20 +1,23 @@
 // src/db/seed.ts
 import { DrizzleService } from "@db/drizzle.service";
-import { tblCategories } from '@db/schema/index';
+import { NodePgDatabase } from "drizzle-orm/node-postgres";
+import * as schema from '@db/schema/index';
+import {config} from 'dotenv'
+import {
+  seedCategories,
+  seedListings
+} from './index'
+
+export type dbInstance = NodePgDatabase<typeof schema>;
+config({path: '.env.development.local'});
 
 async function main() {
   const drizzleService = new DrizzleService();
   const { db } = drizzleService;
 
   try {
-    await db.insert(tblCategories).values([
-      { name:"Electrician", slug:"ELEC" },
-      { name:"Plumber", slug:"PLU" },
-      { name:"Painter", slug:"PAINT" },
-      { name:"Driver", slug:"DRI" },
-      { name:"Cleaner", slug:"CLE" },
-      { name:"Other Services", slug:"OTH" }
-    ]);
+    await seedCategories(db)
+    await seedListings(db)
     console.log("Seeding completed successfully.");
   } catch (err) {
     console.error("Seeding failed:", err);
