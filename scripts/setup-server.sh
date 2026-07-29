@@ -41,4 +41,8 @@ echo "Installation of ngrok started..."
 
 echo "Installation of ngrok completed."
 
+echo "Installation of pm2 started..."
+
+npm install -g pm2
+
 echo "Basic server setup completed successfully."
