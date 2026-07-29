@@ -22,7 +22,8 @@ export class UserRepository {
             .insert(tblUsers)
             .values({
                 name: input.name,
-                phone: input.phoneNumber
+                phone: input.phoneNumber,
+                email: input.email
             })
             .returning({
                 userId: tblUsers.id,

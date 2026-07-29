@@ -23,7 +23,4 @@ export class UsersService {
     return this.usersRepository.getUserByNumber(input)
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} user`;
-  }
 }
