@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import { eq } from 'drizzle-orm'
 import { DrizzleService } from '@db/drizzle.service';
-import { tblCategories } from '@db/schema/index';
-import { GetCategoriesDBInput } from './types/lookup.db.schema';
+import { tblCategories, tblListings } from '@db/schema/index';
+import { GetCategoriesDBInput, GetListingsDBInput } from './types/lookup.db.schema';
 
 @Injectable()
 export class LookupRepository {
@@ -19,6 +19,24 @@ export class LookupRepository {
 
         if (input?.slug !== undefined) {
             return query.where(eq(tblCategories.slug, input.slug));
+        }
+        
+        return query;
+    }
+
+    async getListings(input?: GetListingsDBInput) {
+        const query = this.dbService.db
+            .select({
+                id: tblListings.id,
+                categoryId: tblListings.categoryId,
+                title: tblListings.title,
+                description: tblListings.description,
+                status: tblListings.status
+            })
+            .from(tblListings);
+
+        if (input?.categoryId !== undefined) {
+            return query.where(eq(tblListings.categoryId, input.categoryId));
         }
         
         return query;
