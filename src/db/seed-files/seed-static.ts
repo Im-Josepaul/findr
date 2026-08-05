@@ -15,7 +15,7 @@ export async function seedCategories(dbService: dbInstance) {
       { name:"Driver", slug:"DRI" },
       { name:"Cleaner", slug:"CLE" },
       { name:"Other Services", slug:"OTH" }
-    ]);
+    ]).onConflictDoNothing({ target: tblCategories.slug });
 }
 
 export async function seedListings(dbService: dbInstance) {
@@ -130,5 +130,5 @@ export async function seedListings(dbService: dbInstance) {
       title: "General Maintenance",
       description: "Provides various home maintenance and repair services."
     }
-  ]);
+  ]).onConflictDoNothing({ target: tblCategories.slug });
 }
