@@ -9,7 +9,7 @@ import {
 } from './index'
 
 export type dbInstance = NodePgDatabase<typeof schema>;
-config({path: '.env.development.local'});
+config();
 
 async function main() {
   const drizzleService = new DrizzleService();
