@@ -61,9 +61,11 @@ export class AuthService {
     if(!authSession) {
       throw new NotFoundException('Could not find session for login');
     }
-    console.log("Session expire at: ",authSession.expiresAt)
-    console.log("Current time: ",new Date())
-    if(authSession.expiresAt < new Date()) {
+    const expiresAt = authSession.expiresAt.toLocaleString();
+    const currentTime = new Date().toLocaleString()
+    console.log("Session expire at: ",expiresAt)
+    console.log("Current time: ",currentTime)
+    if(expiresAt < currentTime) {
       throw new NotFoundException('Session expired. Please request a new OTP');
     }
 
