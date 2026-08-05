@@ -130,5 +130,5 @@ export async function seedListings(dbService: dbInstance) {
       title: "General Maintenance",
       description: "Provides various home maintenance and repair services."
     }
-  ]).onConflictDoNothing({ target: tblCategories.slug });
+  ]).onConflictDoNothing({ target: tblListings.title });
 }
