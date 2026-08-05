@@ -16,7 +16,7 @@ async function main() {
   const { db } = drizzleService;
 
   try {
-    await seedCategories(db)
+    // await seedCategories(db)
     await seedListings(db)
     console.log("Seeding completed successfully.");
   } catch (err) {
