@@ -5,9 +5,11 @@ import {
   sendOtpInputSchema, 
   verifyOtpInputSchema,
   loginInputSchema,
+  refreshTokenInputSchema,
   type SendOtpInput, 
   type VerifyOtpInput, 
-  type LoginInput
+  type LoginInput,
+  type RefreshTokenInput
 } from './types/index';
 
 @Controller('auth')
@@ -42,11 +44,20 @@ export class AuthController {
   }
 
   @Public()
-  @Get('get-otp')
-  async getOtp(@Body() body: SendOtpInput) {
-    const input = sendOtpInputSchema.parse(body);
-    
-    const result = await this.authService.getOtpForLogin(input);
-    return success(result,'Otp for login fetched',200);
+  @Post('refresh')
+  async refresh(@Body() body: RefreshTokenInput) {
+    const input = refreshTokenInputSchema.parse(body);
+
+    const result = await this.authService.refresh(input);
+    return success(result, 'Access token refreshed successfully', 200);
+  }
+
+  @Public()
+  @Post('logout')
+  async logout(@Body() body: RefreshTokenInput) {
+    const input = refreshTokenInputSchema.parse(body);
+
+    await this.authService.logout(input);
+    return success(true, 'User logged out successfully', 200);
   }
 }

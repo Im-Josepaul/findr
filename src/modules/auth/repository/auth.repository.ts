@@ -5,7 +5,7 @@ import {
     InsertTblAuthCode,
     tblAuthCodes
 } from '@db/schema/index';
-import { GetOtpDBInput, GetSessionByIdDBInput, VerifyOtpDBInput } from '../types/index';
+import { GetSessionByIdDBInput, VerifyOtpDBInput } from '../types/index';
 
 @Injectable()
 export class AuthRepository {
@@ -80,19 +80,5 @@ export class AuthRepository {
             )
             .limit(1);
         return authSession;
-    }
-
-    async getOtpForLogin(input: GetOtpDBInput) {
-        const [authCode] = await this.dbService.db
-            .select({
-                authCode: tblAuthCodes.codeHash,
-            })
-            .from(tblAuthCodes)
-            .where(
-                eq(tblAuthCodes.phoneNumber, input.phoneNumber)
-            )
-            .orderBy(desc(tblAuthCodes.createdAt))
-            .limit(1);
-        return authCode;
     }
 }
