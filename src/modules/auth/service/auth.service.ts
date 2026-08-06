@@ -6,7 +6,8 @@ import {
   SendOtpInput, 
   VerifyOtpInput,
   AuthPurpose,
-  LoginInput
+  LoginInput,
+  RefreshTokenInput,
 } from '../types/index';
 
 @Injectable()
@@ -94,5 +95,9 @@ export class AuthService {
     const otp = await this.authRepository.getOtpForLogin(input);
 
     return otp.authCode;
+  }
+
+  async refresh(input: RefreshTokenInput) {
+    return this.sessionService.refreshAccessToken(input.refreshToken);
   }
 }

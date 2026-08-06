@@ -5,9 +5,11 @@ import {
   sendOtpInputSchema, 
   verifyOtpInputSchema,
   loginInputSchema,
+  refreshTokenInputSchema,
   type SendOtpInput, 
   type VerifyOtpInput, 
-  type LoginInput
+  type LoginInput,
+  type RefreshTokenInput
 } from './types/index';
 
 @Controller('auth')
@@ -39,6 +41,15 @@ export class AuthController {
 
     const result = await this.authService.login(input);
     return success(result,'User Login successful',200);
+  }
+
+  @Public()
+  @Post('refresh')
+  async refresh(@Body() body: RefreshTokenInput) {
+    const input = refreshTokenInputSchema.parse(body);
+
+    const result = await this.authService.refresh(input);
+    return success(result, 'Access token refreshed successfully', 200);
   }
 
   @Public()
