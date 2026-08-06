@@ -75,6 +75,28 @@ export class SessionService {
         return { accessToken };
     }
 
+    async logout(refreshToken: string) {
+        let payload: JwtPayload;
+
+        try {
+            payload = await this.jwtService.verifyAsync<JwtPayload>(refreshToken, {
+                secret: process.env.JWT_REFRESH_SECRET_KEY,
+            });
+        } catch {
+            throw new UnauthorizedException('Invalid or expired refresh token');
+        }
+
+        const session = await this.sessionRepository.getActiveSessionByRefreshTokenHash(
+            this.hashRefreshToken(refreshToken),
+        );
+
+        if (!session || session.userId !== payload.sub) {
+            throw new UnauthorizedException('Invalid or expired refresh token');
+        }
+
+        await this.sessionRepository.revokeSession(session.sessionId);
+    }
+
     private hashRefreshToken(token: string): string {
         return createHash("sha256").update(token).digest("hex");
     }

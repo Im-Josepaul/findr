@@ -47,4 +47,11 @@ export class SessionRepository {
             .set({ lastUsedAt: new Date() })
             .where(eq(tblUserSessions.sessionId, sessionId));
     }
+
+    async revokeSession(sessionId: string) {
+        await this.dbService.db
+            .update(tblUserSessions)
+            .set({ revokedAt: new Date() })
+            .where(eq(tblUserSessions.sessionId, sessionId));
+    }
 }

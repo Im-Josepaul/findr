@@ -53,6 +53,15 @@ export class AuthController {
   }
 
   @Public()
+  @Post('logout')
+  async logout(@Body() body: RefreshTokenInput) {
+    const input = refreshTokenInputSchema.parse(body);
+
+    await this.authService.logout(input);
+    return success(true, 'User logged out successfully', 200);
+  }
+
+  @Public()
   @Get('get-otp')
   async getOtp(@Body() body: SendOtpInput) {
     const input = sendOtpInputSchema.parse(body);

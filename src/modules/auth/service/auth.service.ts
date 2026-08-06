@@ -100,4 +100,8 @@ export class AuthService {
   async refresh(input: RefreshTokenInput) {
     return this.sessionService.refreshAccessToken(input.refreshToken);
   }
+
+  async logout(input: RefreshTokenInput) {
+    await this.sessionService.logout(input.refreshToken);
+  }
 }
