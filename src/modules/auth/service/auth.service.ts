@@ -25,12 +25,17 @@ export class AuthService {
 
     // const otp = Math.floor(100000 + Math.random() * 900000).toString();
     const otp = '1234';
+    const expiresAt = new Date(Date.now() + 2 * 60 * 1000);
+
+    console.log("Creating session at:", new Date(Date.now()).toISOString());
+    console.log("Expires at:", expiresAt.toISOString());
+
     const result = await this.authRepository.registerOtp({
       phoneNumber: userDetails.phone,
       purpose: 'LOGIN',
       codeHash: otp,
       userId: userDetails.id,
-      expiresAt: new Date(Date.now() + 2 * 60 * 1000)
+      expiresAt: expiresAt
     })
 
     if(!result) {
