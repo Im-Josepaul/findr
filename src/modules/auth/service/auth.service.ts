@@ -63,6 +63,7 @@ export class AuthService {
     }
     const expiresAt = authSession.expiresAt.toLocaleString();
     const currentTime = new Date().toLocaleString()
+    console.log("Session expire at DB raw data: ",authSession.expiresAt)
     console.log("Session expire at: ",expiresAt)
     console.log("Current time: ",currentTime)
     if(expiresAt < currentTime) {
