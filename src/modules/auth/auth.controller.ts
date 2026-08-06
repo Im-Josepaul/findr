@@ -60,13 +60,4 @@ export class AuthController {
     await this.authService.logout(input);
     return success(true, 'User logged out successfully', 200);
   }
-
-  @Public()
-  @Get('get-otp')
-  async getOtp(@Body() body: SendOtpInput) {
-    const input = sendOtpInputSchema.parse(body);
-    
-    const result = await this.authService.getOtpForLogin(input);
-    return success(result,'Otp for login fetched',200);
-  }
 }
