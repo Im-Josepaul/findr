@@ -41,6 +41,8 @@ export class AuthRepository {
                     isNull(tblAuthCodes.verifiedAt),
                 )
             )
+            .orderBy(desc(tblAuthCodes.id))
+            .limit(1);
         
         if(authSession) {
             await this.dbService.db

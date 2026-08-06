@@ -27,15 +27,12 @@ export class AuthService {
     const otp = '1234';
     const expiresAt = new Date(Date.now() + 2 * 60 * 1000);
 
-    console.log("Creating session at:", new Date(Date.now()).toISOString());
-    console.log("Expires at:", expiresAt.toISOString());
-
     const result = await this.authRepository.registerOtp({
       phoneNumber: userDetails.phone,
       purpose: 'LOGIN',
       codeHash: otp,
       userId: userDetails.id,
-      expiresAt: expiresAt
+      expiresAt
     })
 
     if(!result) {
@@ -68,9 +65,7 @@ export class AuthService {
     }
     const expiresAt = authSession.expiresAt.getTime();
     const currentTime = Date.now();
-    console.log("Session expire at DB raw data: ",authSession.expiresAt)
-    console.log("Session expire at: ",expiresAt)
-    console.log("Current time: ",currentTime)
+    
     if(expiresAt < currentTime) {
       throw new NotFoundException('Session expired. Please request a new OTP');
     }
