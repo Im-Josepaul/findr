@@ -61,8 +61,8 @@ export class AuthService {
     if(!authSession) {
       throw new NotFoundException('Could not find session for login');
     }
-    const expiresAt = authSession.expiresAt.toLocaleString();
-    const currentTime = new Date().toLocaleString()
+    const expiresAt = authSession.expiresAt.getTime();
+    const currentTime = Date.now();
     console.log("Session expire at DB raw data: ",authSession.expiresAt)
     console.log("Session expire at: ",expiresAt)
     console.log("Current time: ",currentTime)
