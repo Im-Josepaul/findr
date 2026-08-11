@@ -12,6 +12,13 @@ post {
 
 body:json {
   {
-    "authId": "00000000-0000-0000-0000-000000000000"
+    "authId": "{{authId}}"
+  }
+}
+
+script:post-response {
+  if (res.status === 200) {
+    bru.setVar("accessToken", res.body.data.accessToken);
+    bru.setVar("refreshToken", res.body.data.refreshToken);
   }
 }

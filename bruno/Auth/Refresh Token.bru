@@ -12,6 +12,13 @@ post {
 
 body:json {
   {
-    "refreshToken": "your-refresh-token-here"
+    "refreshToken": "{{refreshToken}}"
+  }
+}
+
+script:post-response {
+  if (res.status === 200) {
+    bru.setVar("accessToken", res.body.data.accessToken);
+    bru.setVar("refreshToken", res.body.data.refreshToken);
   }
 }
