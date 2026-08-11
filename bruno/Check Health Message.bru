@@ -1,0 +1,17 @@
+meta {
+  name: Check Health with Message
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{BASE_URL}}/api/health
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "message": "Hello from Bruno!"
+  }
+}
