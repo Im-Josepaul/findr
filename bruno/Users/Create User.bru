@@ -1,0 +1,19 @@
+meta {
+  name: Create User
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{BASE_URL}}/api/users/create-user
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "John Doe",
+    "phoneNumber": "+1234567890",
+    "email": "john.doe@example.com"
+  }
+}
