@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { DrizzleService } from '@db/drizzle.service';
 import { and, eq, gt, isNull } from 'drizzle-orm';
 import { 
-    tblUserSessions
+    userSessions
 } from '@db/schema/index';
 import { CreateSessionDBInput } from '../types/index';
 
@@ -12,7 +12,7 @@ export class SessionRepository {
 
     async createUserSession(input: CreateSessionDBInput){
         const [session] = await this.dbService.db
-            .insert(tblUserSessions)
+            .insert(userSessions)
             .values({
                 userId: input.userId,
                 authCodeId: input.authCodeId,
@@ -20,7 +20,7 @@ export class SessionRepository {
                 expiresAt: input.expiresAt
             })
             .returning({
-                sessionId: tblUserSessions.sessionId,
+                sessionId: userSessions.sessionId,
             });
         return session;
     }
@@ -28,14 +28,14 @@ export class SessionRepository {
     async getActiveSessionByRefreshTokenHash(refreshTokenHash: string) {
         const [session] = await this.dbService.db
             .select({
-                sessionId: tblUserSessions.sessionId,
-                userId: tblUserSessions.userId,
+                sessionId: userSessions.sessionId,
+                userId: userSessions.userId,
             })
-            .from(tblUserSessions)
+            .from(userSessions)
             .where(and(
-                eq(tblUserSessions.refreshTokenHash, refreshTokenHash),
-                isNull(tblUserSessions.revokedAt),
-                gt(tblUserSessions.expiresAt, new Date()),
+                eq(userSessions.refreshTokenHash, refreshTokenHash),
+                isNull(userSessions.revokedAt),
+                gt(userSessions.expiresAt, new Date()),
             ));
 
         return session;
@@ -43,15 +43,15 @@ export class SessionRepository {
 
     async updateLastUsedAt(sessionId: string) {
         await this.dbService.db
-            .update(tblUserSessions)
+            .update(userSessions)
             .set({ lastUsedAt: new Date() })
-            .where(eq(tblUserSessions.sessionId, sessionId));
+            .where(eq(userSessions.sessionId, sessionId));
     }
 
     async revokeSession(sessionId: string) {
         await this.dbService.db
-            .update(tblUserSessions)
+            .update(userSessions)
             .set({ revokedAt: new Date() })
-            .where(eq(tblUserSessions.sessionId, sessionId));
+            .where(eq(userSessions.sessionId, sessionId));
     }
 }

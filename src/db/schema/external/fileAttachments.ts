@@ -1,7 +1,7 @@
 import { index, integer, pgTable, text, timestamp, uuid, varchar } from 'drizzle-orm/pg-core';
 
-export const tblFileAttachments = pgTable(
-  'tbl_file_attachments',
+export const fileAttachments = pgTable(
+  'file_attachments',
   {
     id: uuid('id').defaultRandom().primaryKey(),
     ownerTable: varchar('owner_table', { length: 120 }).notNull(),
@@ -12,8 +12,8 @@ export const tblFileAttachments = pgTable(
     storageKey: text('storage_key').notNull(),
     createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
   },
-  (table) => [index('tbl_file_attachments_owner_idx').on(table.ownerTable, table.ownerId)],
+  (table) => [index('file_attachments_owner_idx').on(table.ownerTable, table.ownerId)],
 );
 
-export type TblFileAttachment = typeof tblFileAttachments.$inferSelect;
-export type NewTblFileAttachment = typeof tblFileAttachments.$inferInsert;
+export type FileAttachment = typeof fileAttachments.$inferSelect;
+export type NewFileAttachment = typeof fileAttachments.$inferInsert;

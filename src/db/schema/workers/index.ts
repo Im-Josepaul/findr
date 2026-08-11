@@ -1,3 +1,3 @@
-export * from './tblWorkers';
-export * from './tblWorkerListings';
-export * from './tblListingLocations';
+export * from './workers';
+export * from './workerSubCategories';
+export * from './subCategoryLocations';

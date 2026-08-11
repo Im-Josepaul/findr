@@ -1,7 +1,7 @@
 import { Injectable, InternalServerErrorException } from '@nestjs/common';
 import { DrizzleService } from '@db/drizzle.service';
 import { eq } from 'drizzle-orm';
-import { tblUsers} from '@db/schema/index';
+import { users} from '@db/schema/index';
 import { CreateUserDBInput, FindUserDBInput } from './types/index';
 
 @Injectable()
@@ -11,22 +11,22 @@ export class UserRepository {
     async getUserByNumber(input: FindUserDBInput){
         const [user] = await this.dbService.db
             .select()
-            .from(tblUsers)
-            .where(eq(tblUsers.phone, input.phoneNumber))
+            .from(users)
+            .where(eq(users.phone, input.phoneNumber))
             .limit(1);
         return user;
     }
 
     async createUserByPhoneNumber(input: CreateUserDBInput){
         const [user] = await this.dbService.db
-            .insert(tblUsers)
+            .insert(users)
             .values({
                 name: input.name,
                 phone: input.phoneNumber,
                 email: input.email
             })
             .returning({
-                userId: tblUsers.id,
+                userId: users.id,
             })
         
         if(!user){

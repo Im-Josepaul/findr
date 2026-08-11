@@ -4,18 +4,17 @@ import {
   pgTable,
   timestamp,
   uuid,
-  varchar,
-  integer
+  varchar
 } from 'drizzle-orm/pg-core';
-import { tblListings } from '../pre-set/tblListings';
+import { subCategories } from '../pre-set/subCategories';
 
-export const tblListingLocations = pgTable(
-  'tbl_listing_locations',
+export const subCategoryLocations = pgTable(
+  'sub_category_locations',
   {
     id: uuid('id').defaultRandom().primaryKey(),
-    listingId: integer('listing_id')
+    subCategoryId: uuid('sub_category_id')
       .notNull()
-      .references(() => tblListings.id, { onDelete: 'cascade' }),
+      .references(() => subCategories.id, { onDelete: 'cascade' }),
     addressLine: varchar('address_line', { length: 255 }),
     city: varchar('city', { length: 120 }),
     state: varchar('state', { length: 120 }),
@@ -26,8 +25,8 @@ export const tblListingLocations = pgTable(
     createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
   },
-  (table) => [index('tbl_listing_locations_listing_id_idx').on(table.listingId)],
+  (table) => [index('sub_category_locations_sub_category_id_idx').on(table.subCategoryId)],
 );
 
-export type TblListingLocation = typeof tblListingLocations.$inferSelect;
-export type NewTblListingLocation = typeof tblListingLocations.$inferInsert;
+export type SubCategoryLocation = typeof subCategoryLocations.$inferSelect;
+export type NewSubCategoryLocation = typeof subCategoryLocations.$inferInsert;

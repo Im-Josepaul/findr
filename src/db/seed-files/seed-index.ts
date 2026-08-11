@@ -5,19 +5,19 @@ import * as schema from '@db/schema/index';
 import {config} from 'dotenv'
 import {
   seedCategories,
-  seedListings
+  seedSubCategories
 } from './index'
 
 export type dbInstance = NodePgDatabase<typeof schema>;
-config();
+config({ path: '.env.development.local' });
 
 async function main() {
   const drizzleService = new DrizzleService();
   const { db } = drizzleService;
 
   try {
-    // await seedCategories(db)
-    await seedListings(db)
+    await seedCategories(db)
+    await seedSubCategories(db)
     console.log("Seeding completed successfully.");
   } catch (err) {
     console.error("Seeding failed:", err);

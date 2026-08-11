@@ -1,10 +1,10 @@
 import {index, pgTable, text, timestamp, uuid, varchar} from 'drizzle-orm/pg-core';
 
-import { tblUsers } from './tblUsers';
-import { tblAuthCodes } from '../auth/tblAuthCodes';
+import { users } from './users';
+import { authCodes } from '../auth/authCodes';
 
-export const tblUserSessions = pgTable(
-  'tbl_user_sessions',
+export const userSessions = pgTable(
+  'user_sessions',
   {
     sessionId: uuid('id')
       .defaultRandom()
@@ -12,12 +12,12 @@ export const tblUserSessions = pgTable(
 
     userId: uuid('user_id')
       .notNull()
-      .references(() => tblUsers.id, {
+      .references(() => users.id, {
         onDelete: 'cascade',
       }),
 
     authCodeId: uuid('auth_code_id')
-      .references(() => tblAuthCodes.id, {
+      .references(() => authCodes.id, {
         onDelete: 'set null',
       }),
 
@@ -43,10 +43,10 @@ export const tblUserSessions = pgTable(
     }),
   },
   (table) => [
-    index('tbl_user_sessions_user_idx').on(table.userId),
-    index('tbl_user_sessions_auth_code_idx').on(table.authCodeId),
+    index('user_sessions_user_idx').on(table.userId),
+    index('user_sessions_auth_code_idx').on(table.authCodeId),
   ],
 );
 
-export type GetTblUserSession = typeof tblUserSessions.$inferSelect;
-export type InsertTblUserSession = typeof tblUserSessions.$inferInsert;
+export type GetUserSession = typeof userSessions.$inferSelect;
+export type InsertUserSession = typeof userSessions.$inferInsert;

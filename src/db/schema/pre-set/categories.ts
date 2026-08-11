@@ -1,7 +1,7 @@
 import { pgTable, timestamp, uniqueIndex, integer, varchar } from 'drizzle-orm/pg-core';
 
-export const tblCategories = pgTable(
-  'tbl_categories',
+export const categories = pgTable(
+  'categories',
   {
     id: integer('id').generatedAlwaysAsIdentity().primaryKey(),
     name: varchar('name', { length: 120 }).notNull(),
@@ -9,8 +9,8 @@ export const tblCategories = pgTable(
     createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
   },
-  (table) => [uniqueIndex('tbl_categories_slug_unique').on(table.slug)],
+  (table) => [uniqueIndex('categories_slug_unique').on(table.slug)],
 );
 
-export type TblCategory = typeof tblCategories.$inferSelect;
-export type NewTblCategory = typeof tblCategories.$inferInsert;
+export type Category = typeof categories.$inferSelect;
+export type NewCategory = typeof categories.$inferInsert;

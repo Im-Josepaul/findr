@@ -1,2 +1,2 @@
-export * from './tblFileAttachments';
-export * from './tblNotifications';
+export * from './fileAttachments';
+export * from './notifications';

@@ -7,8 +7,8 @@ import {
   varchar,
 } from 'drizzle-orm/pg-core';
 
-export const tblUsers = pgTable(
-  'tbl_users',
+export const users = pgTable(
+  'users',
   {
     id: uuid('id').defaultRandom().primaryKey(),
     name: varchar('name', { length: 160 }).notNull(),
@@ -19,10 +19,10 @@ export const tblUsers = pgTable(
     updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
   },
   (table) => [
-    uniqueIndex('tbl_users_email_unique').on(table.email),
-    uniqueIndex('tbl_users_phone_unique').on(table.phone),
+    uniqueIndex('users_email_unique').on(table.email),
+    uniqueIndex('users_phone_unique').on(table.phone),
   ],
 );
 
-export type TblUser = typeof tblUsers.$inferSelect;
-export type NewTblUser = typeof tblUsers.$inferInsert;
+export type User = typeof users.$inferSelect;
+export type NewUser = typeof users.$inferInsert;

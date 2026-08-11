@@ -7,13 +7,13 @@ import {
   uuid,
   varchar,
 } from 'drizzle-orm/pg-core';
-import { tblUsers } from '../users/tblUsers';
+import { users } from '../users/users';
 
-export const tblWorkers = pgTable(
-  'tbl_workers',
+export const workers = pgTable(
+  'workers',
   {
     id: uuid('id').defaultRandom().primaryKey(),
-    userId: uuid('user_id').references(() => tblUsers.id, { onDelete: 'set null' }),
+    userId: uuid('user_id').references(() => users.id, { onDelete: 'set null' }),
     displayName: varchar('display_name', { length: 160 }).notNull(),
     bio: text('bio'),
     status: varchar('status', { length: 40 }).default('active').notNull(),
@@ -21,10 +21,10 @@ export const tblWorkers = pgTable(
     updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
   },
   (table) => [
-    uniqueIndex('tbl_workers_user_id_unique').on(table.userId),
-    index('tbl_workers_status_idx').on(table.status),
+    uniqueIndex('workers_user_id_unique').on(table.userId),
+    index('workers_status_idx').on(table.status),
   ],
 );
 
-export type TblWorker = typeof tblWorkers.$inferSelect;
-export type NewTblWorker = typeof tblWorkers.$inferInsert;
+export type Worker = typeof workers.$inferSelect;
+export type NewWorker = typeof workers.$inferInsert;

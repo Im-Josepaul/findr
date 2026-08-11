@@ -1,2 +1,2 @@
-export * from './tblAuthCodes';
-export * from '../users/tblUserSession'
+export * from './authCodes';
+export * from '../users/userSessions';

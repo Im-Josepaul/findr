@@ -1,13 +1,13 @@
 import { boolean, index, jsonb, pgTable, text, timestamp, uuid, varchar } from 'drizzle-orm/pg-core';
-import { tblUsers } from '../users/tblUsers';
+import { users } from '../users/users';
 
-export const tblNotifications = pgTable(
-  'tbl_notifications',
+export const notifications = pgTable(
+  'notifications',
   {
     id: uuid('id').defaultRandom().primaryKey(),
     userId: uuid('user_id')
       .notNull()
-      .references(() => tblUsers.id, { onDelete: 'cascade' }),
+      .references(() => users.id, { onDelete: 'cascade' }),
     type: varchar('type', { length: 80 }).notNull(),
     title: varchar('title', { length: 180 }).notNull(),
     body: text('body'),
@@ -16,10 +16,10 @@ export const tblNotifications = pgTable(
     createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
   },
   (table) => [
-    index('tbl_notifications_user_id_idx').on(table.userId),
-    index('tbl_notifications_is_read_idx').on(table.isRead),
+    index('notifications_user_id_idx').on(table.userId),
+    index('notifications_is_read_idx').on(table.isRead),
   ],
 );
 
-export type TblNotification = typeof tblNotifications.$inferSelect;
-export type NewTblNotification = typeof tblNotifications.$inferInsert;
+export type Notification = typeof notifications.$inferSelect;
+export type NewNotification = typeof notifications.$inferInsert;

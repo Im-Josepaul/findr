@@ -1,1 +1,1 @@
-export * from './tblUsers';
+export * from './users';
