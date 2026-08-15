@@ -1,2 +1,2 @@
-export * from './tblCategories';
-export * from './tblListings';
+export * from './categories';
+export * from './subCategories';

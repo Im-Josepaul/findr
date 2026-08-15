@@ -1,7 +1,10 @@
 import { Query, Controller, Get } from '@nestjs/common';
 import { success } from '@middlewares/index';
 import { LookupService } from './lookup.service';
-import type { GetListingsInput, GetCategoriesInput } from './types/lookup.api.schema'
+import type {
+  GetListingsInput,
+  GetCategoriesInput,
+} from './types/lookup.api.schema';
 
 @Controller('lookup')
 export class LookupController {

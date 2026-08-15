@@ -6,14 +6,14 @@ import {
   uuid,
   varchar,
 } from 'drizzle-orm/pg-core';
-import { tblUsers } from '../users/tblUsers';
+import { users } from '../users/users';
 
-export const tblAuthCodes = pgTable(
-  'tbl_auth_codes',
+export const authCodes = pgTable(
+  'auth_codes',
   {
     id: uuid('id').defaultRandom().primaryKey(),
 
-    userId: uuid('user_id').references(() => tblUsers.id, {
+    userId: uuid('user_id').references(() => users.id, {
       onDelete: 'cascade',
     }),
 
@@ -44,10 +44,10 @@ export const tblAuthCodes = pgTable(
       .notNull(),
   },
   (table) => [
-    index('tbl_auth_codes_phone_purpose_idx').on(table.phoneNumber,table.purpose),
-    index('tbl_auth_codes_user_id_idx').on(table.userId),
-  ]
+    index('auth_codes_phone_purpose_idx').on(table.phoneNumber, table.purpose),
+    index('auth_codes_user_id_idx').on(table.userId),
+  ],
 );
 
-export type GetTblAuthCode = typeof tblAuthCodes.$inferSelect;
-export type InsertTblAuthCode = typeof tblAuthCodes.$inferInsert;
+export type GetAuthCode = typeof authCodes.$inferSelect;
+export type InsertAuthCode = typeof authCodes.$inferInsert;

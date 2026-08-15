@@ -4,13 +4,14 @@ import {
   ExecutionContext,
   CallHandler,
 } from '@nestjs/common';
+import { Response } from 'express';
 import { map } from 'rxjs';
 import { SuccessResponse } from './response-middleware';
 
 @Injectable()
 export class ResponseInterceptor implements NestInterceptor {
   intercept(context: ExecutionContext, next: CallHandler) {
-    const res = context.switchToHttp().getResponse();
+    const res = context.switchToHttp().getResponse<Response>();
 
     return next.handle().pipe(
       map(<T>(body: SuccessResponse<T>) => {
@@ -19,7 +20,7 @@ export class ResponseInterceptor implements NestInterceptor {
         return {
           success: true,
           data: body.data,
-          message: body.message ?? 'Request completed successfully'
+          message: body.message ?? 'Request completed successfully',
         };
       }),
     );

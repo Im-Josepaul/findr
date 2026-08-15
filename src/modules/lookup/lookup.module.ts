@@ -1,9 +1,5 @@
 import { Module } from '@nestjs/common';
-import { 
-  LookupController, 
-  LookupService,
-  LookupRepository
-} from './index';
+import { LookupController, LookupService, LookupRepository } from './index';
 
 @Module({
   controllers: [LookupController],

@@ -1,84 +1,76 @@
 import { Injectable } from '@nestjs/common';
 import { DrizzleService } from '@db/drizzle.service';
 import { and, eq, isNull, isNotNull, desc } from 'drizzle-orm';
-import { 
-    InsertTblAuthCode,
-    tblAuthCodes
-} from '@db/schema/index';
+import { InsertAuthCode, authCodes } from '@db/schema/index';
 import { GetSessionByIdDBInput, VerifyOtpDBInput } from '../types/index';
 
 @Injectable()
 export class AuthRepository {
-    constructor(private readonly dbService: DrizzleService) {}
+  constructor(private readonly dbService: DrizzleService) {}
 
-    async registerOtp(input: InsertTblAuthCode) {
-        const [result] = await this.dbService.db
-            .insert(tblAuthCodes)
-            .values({
-                phoneNumber: input.phoneNumber,
-                purpose: input.purpose,
-                codeHash: input.codeHash,
-                expiresAt: input.expiresAt,
-                userId: input.userId
-            })
-            .returning({
-                authId: tblAuthCodes.id,
-            });
-        return result;
+  async registerOtp(input: InsertAuthCode) {
+    const [result] = await this.dbService.db
+      .insert(authCodes)
+      .values({
+        phoneNumber: input.phoneNumber,
+        purpose: input.purpose,
+        codeHash: input.codeHash,
+        expiresAt: input.expiresAt,
+        userId: input.userId,
+      })
+      .returning({
+        authId: authCodes.id,
+      });
+    return result;
+  }
+
+  async verifyOtp(input: VerifyOtpDBInput) {
+    const [authSession] = await this.dbService.db
+      .select({
+        authId: authCodes.id,
+      })
+      .from(authCodes)
+      .where(
+        and(
+          eq(authCodes.phoneNumber, input.phoneNumber),
+          eq(authCodes.codeHash, input.otp),
+          eq(authCodes.purpose, input.purpose),
+          isNull(authCodes.verifiedAt),
+        ),
+      )
+      .orderBy(desc(authCodes.id))
+      .limit(1);
+
+    if (authSession) {
+      await this.dbService.db
+        .update(authCodes)
+        .set({
+          verifiedAt: new Date(),
+        })
+        .where(and(eq(authCodes.id, authSession.authId)));
     }
 
-    async verifyOtp(input: VerifyOtpDBInput){
-        const [authSession] = await this.dbService.db
-            .select({
-                authId: tblAuthCodes.id,
-            })
-            .from(tblAuthCodes)
-            .where(
-                and(
-                    eq(tblAuthCodes.phoneNumber, input.phoneNumber),
-                    eq(tblAuthCodes.codeHash, input.otp),
-                    eq(tblAuthCodes.purpose, input.purpose),
-                    isNull(tblAuthCodes.verifiedAt),
-                )
-            )
-            .orderBy(desc(tblAuthCodes.id))
-            .limit(1);
-        
-        if(authSession) {
-            await this.dbService.db
-            .update(tblAuthCodes)
-            .set({
-                verifiedAt: new Date(),
-            })
-            .where(
-                and(
-                    eq(tblAuthCodes.id, authSession.authId),
+    return authSession;
+  }
 
-                )
-            )
-        }
-        
-        return authSession;
-    }
-
-    async getSessionById(input: GetSessionByIdDBInput) {
-        const [authSession] = await this.dbService.db
-            .select({
-                authId: tblAuthCodes.id,
-                phoneNumber: tblAuthCodes.phoneNumber,
-                userId: tblAuthCodes.userId,
-                expiresAt: tblAuthCodes.expiresAt
-            })
-            .from(tblAuthCodes)
-            .where(
-                and(
-                    eq(tblAuthCodes.id, input.authId),
-                    eq(tblAuthCodes.purpose, input.purpose),
-                    isNull(tblAuthCodes.consumedAt),
-                    isNotNull(tblAuthCodes.verifiedAt)
-                )
-            )
-            .limit(1);
-        return authSession;
-    }
+  async getSessionById(input: GetSessionByIdDBInput) {
+    const [authSession] = await this.dbService.db
+      .select({
+        authId: authCodes.id,
+        phoneNumber: authCodes.phoneNumber,
+        userId: authCodes.userId,
+        expiresAt: authCodes.expiresAt,
+      })
+      .from(authCodes)
+      .where(
+        and(
+          eq(authCodes.id, input.authId),
+          eq(authCodes.purpose, input.purpose),
+          isNull(authCodes.consumedAt),
+          isNotNull(authCodes.verifiedAt),
+        ),
+      )
+      .limit(1);
+    return authSession;
+  }
 }

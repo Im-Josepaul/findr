@@ -19,7 +19,7 @@ export class HttpExceptionFilter implements ExceptionFilter {
 
     let statusCode = HttpStatus.INTERNAL_SERVER_ERROR;
     let message = 'Internal server error';
-    let errors
+    let errors;
 
     if (exception instanceof HttpException) {
       statusCode = exception.getStatus();
@@ -27,15 +27,15 @@ export class HttpExceptionFilter implements ExceptionFilter {
     }
     if (exception instanceof ZodError) {
       statusCode = 400;
-      message = 'Validation Failed'
-      errors = exception.issues
+      message = 'Validation Failed';
+      errors = exception.issues;
     }
-    
-    this.logger.error(`An error occured: `,exception);
+
+    this.logger.error(`An error occured: `, exception);
     response.status(statusCode).json({
       success: false,
       message,
-      ...(errors && { error: errors })
+      ...(errors && { error: errors }),
     });
   }
 
