@@ -9,18 +9,14 @@ import {
   uuid,
   varchar,
 } from 'drizzle-orm/pg-core';
-import { users } from '../users/users';
 
 export const labours = pgTable(
   'labours',
   {
     id: uuid('id').defaultRandom().primaryKey(),
 
-    userId: uuid('user_id').references(() => users.id, {
-      onDelete: 'set null',
-    }),
-
-    displayName: varchar('display_name', { length: 160 }).notNull(),
+    name: varchar('name', { length: 160 }).notNull(),
+    email: varchar('email', { length: 255 }),
     phone: varchar('phone', { length: 20 }).notNull(),
     bio: text('bio'),
     profileImageKey: text('profile_image_key'),
@@ -37,8 +33,8 @@ export const labours = pgTable(
       .notNull(),
   },
   (table) => [
-    uniqueIndex('labours_user_id_unique').on(table.userId),
     uniqueIndex('labours_phone_unique').on(table.phone),
+    uniqueIndex('labours_email_unique').on(table.email),
     index('labours_status_idx').on(table.status),
     index('labours_is_available_idx').on(table.isAvailable),
   ],
@@ -46,3 +42,4 @@ export const labours = pgTable(
 
 export type Labour = typeof labours.$inferSelect;
 export type NewLabour = typeof labours.$inferInsert;
+
