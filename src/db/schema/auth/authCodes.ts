@@ -44,9 +44,9 @@ export const authCodes = pgTable(
       .notNull(),
   },
   (table) => [
-    index('auth_codes_phone_purpose_idx').on(table.phoneNumber,table.purpose),
+    index('auth_codes_phone_purpose_idx').on(table.phoneNumber, table.purpose),
     index('auth_codes_user_id_idx').on(table.userId),
-  ]
+  ],
 );
 
 export type GetAuthCode = typeof authCodes.$inferSelect;

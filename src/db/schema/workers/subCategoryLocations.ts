@@ -4,7 +4,7 @@ import {
   pgTable,
   timestamp,
   uuid,
-  varchar
+  varchar,
 } from 'drizzle-orm/pg-core';
 import { subCategories } from '../pre-set/subCategories';
 
@@ -22,10 +22,16 @@ export const subCategoryLocations = pgTable(
     postalCode: varchar('postal_code', { length: 30 }),
     latitude: numeric('latitude', { precision: 10, scale: 7 }),
     longitude: numeric('longitude', { precision: 10, scale: 7 }),
-    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
-    updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true })
+      .defaultNow()
+      .notNull(),
   },
-  (table) => [index('sub_category_locations_sub_category_id_idx').on(table.subCategoryId)],
+  (table) => [
+    index('sub_category_locations_sub_category_id_idx').on(table.subCategoryId),
+  ],
 );
 
 export type SubCategoryLocation = typeof subCategoryLocations.$inferSelect;

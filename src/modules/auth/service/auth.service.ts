@@ -1,9 +1,9 @@
-import { Injectable,NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { AuthRepository } from '../repository/auth.repository';
 import { UsersService } from '../../users/index';
-import { SessionService } from './auth-helper.service'
-import { 
-  SendOtpInput, 
+import { SessionService } from './auth-helper.service';
+import {
+  SendOtpInput,
   VerifyOtpInput,
   AuthPurpose,
   LoginInput,
@@ -15,12 +15,12 @@ export class AuthService {
   constructor(
     private readonly authRepository: AuthRepository,
     private readonly userService: UsersService,
-    private readonly sessionService: SessionService
+    private readonly sessionService: SessionService,
   ) {}
 
   async sendOtp(input: SendOtpInput) {
     const userDetails = await this.userService.getUserByNumber(input);
-    if(!userDetails) {
+    if (!userDetails) {
       throw new NotFoundException('User not found');
     }
 
@@ -33,10 +33,10 @@ export class AuthService {
       purpose: 'LOGIN',
       codeHash: otp,
       userId: userDetails.id,
-      expiresAt
-    })
+      expiresAt,
+    });
 
-    if(!result) {
+    if (!result) {
       throw new NotFoundException('Failed to register OTP. Try again later.');
     }
     return result;
@@ -46,10 +46,10 @@ export class AuthService {
     const authSession = await this.authRepository.verifyOtp({
       phoneNumber: input.phoneNumber,
       otp: input.otp,
-      purpose: AuthPurpose.LOGIN
+      purpose: AuthPurpose.LOGIN,
     });
 
-    if(!authSession) {
+    if (!authSession) {
       throw new NotFoundException('Invalid OTP');
     }
     return authSession;
@@ -58,33 +58,33 @@ export class AuthService {
   async login(input: LoginInput) {
     const authSession = await this.authRepository.getSessionById({
       authId: input.authId,
-      purpose: AuthPurpose.LOGIN
+      purpose: AuthPurpose.LOGIN,
     });
 
-    if(!authSession) {
+    if (!authSession) {
       throw new NotFoundException('Could not find session for login');
     }
     const expiresAt = authSession.expiresAt.getTime();
     const currentTime = Date.now();
-    
-    if(expiresAt < currentTime) {
+
+    if (expiresAt < currentTime) {
       throw new NotFoundException('Session expired. Please request a new OTP');
     }
 
     const userDetails = await this.userService.getUserByNumber({
       phoneNumber: authSession.phoneNumber,
-      ...(authSession.userId && {userId: authSession.userId})
+      ...(authSession.userId && { userId: authSession.userId }),
     });
-    if(!userDetails) {
+    if (!userDetails) {
       throw new NotFoundException('User not found');
     }
 
     const session = await this.sessionService.createUserSession({
       userId: userDetails.id,
       phoneNumber: userDetails.phone,
-      authCodeId: authSession.authId
+      authCodeId: authSession.authId,
     });
-    if(!session) {
+    if (!session) {
       throw new NotFoundException('User login Failed. Please try again later');
     }
 

@@ -5,10 +5,9 @@ import {
   timestamp,
   uuid,
   varchar,
-  integer
+  integer,
 } from 'drizzle-orm/pg-core';
 import { categories } from './categories';
-import { users } from '../users/users';
 
 export const subCategories = pgTable(
   'sub_categories',
@@ -20,8 +19,12 @@ export const subCategories = pgTable(
     title: varchar('title', { length: 180 }).notNull(),
     description: text('description'),
     status: varchar('status', { length: 40 }).default('draft').notNull(),
-    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
-    updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true })
+      .defaultNow()
+      .notNull(),
   },
   (table) => [
     index('sub_categories_category_id_idx').on(table.categoryId),

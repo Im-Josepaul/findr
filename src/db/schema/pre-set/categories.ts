@@ -1,4 +1,10 @@
-import { pgTable, timestamp, uniqueIndex, integer, varchar } from 'drizzle-orm/pg-core';
+import {
+  pgTable,
+  timestamp,
+  uniqueIndex,
+  integer,
+  varchar,
+} from 'drizzle-orm/pg-core';
 
 export const categories = pgTable(
   'categories',
@@ -6,8 +12,12 @@ export const categories = pgTable(
     id: integer('id').generatedAlwaysAsIdentity().primaryKey(),
     name: varchar('name', { length: 120 }).notNull(),
     slug: varchar('slug', { length: 140 }).notNull(),
-    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
-    updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true })
+      .defaultNow()
+      .notNull(),
   },
   (table) => [uniqueIndex('categories_slug_unique').on(table.slug)],
 );

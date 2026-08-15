@@ -1,4 +1,4 @@
-import z from "zod";
+import z from 'zod';
 
 export enum AuthPurpose {
   LOGIN = 'LOGIN',
@@ -7,15 +7,15 @@ export enum AuthPurpose {
   RESET_PASSWORD = 'RESET_PASSWORD',
 }
 
-const verifyOtpDBInputSchema = z.object({
-    phoneNumber: z.string(),
-    otp: z.string(),
-    purpose: z.enum(AuthPurpose)
-})
-export type VerifyOtpDBInput = z.infer<typeof verifyOtpDBInputSchema>
+export const verifyOtpDBInputSchema = z.object({
+  phoneNumber: z.string(),
+  otp: z.string(),
+  purpose: z.enum(AuthPurpose),
+});
+export type VerifyOtpDBInput = z.infer<typeof verifyOtpDBInputSchema>;
 
-const getSessionByIdDBInputSchema = z.object({
+export const getSessionByIdDBInputSchema = z.object({
   authId: z.uuid(),
-  purpose: z.enum(AuthPurpose)
-})
-export type GetSessionByIdDBInput = z.infer<typeof getSessionByIdDBInputSchema>
+  purpose: z.enum(AuthPurpose),
+});
+export type GetSessionByIdDBInput = z.infer<typeof getSessionByIdDBInputSchema>;

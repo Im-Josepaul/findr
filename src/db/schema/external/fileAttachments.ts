@@ -1,4 +1,12 @@
-import { index, integer, pgTable, text, timestamp, uuid, varchar } from 'drizzle-orm/pg-core';
+import {
+  index,
+  integer,
+  pgTable,
+  text,
+  timestamp,
+  uuid,
+  varchar,
+} from 'drizzle-orm/pg-core';
 
 export const fileAttachments = pgTable(
   'file_attachments',
@@ -10,9 +18,13 @@ export const fileAttachments = pgTable(
     mimeType: varchar('mime_type', { length: 120 }).notNull(),
     sizeBytes: integer('size_bytes').notNull(),
     storageKey: text('storage_key').notNull(),
-    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true })
+      .defaultNow()
+      .notNull(),
   },
-  (table) => [index('file_attachments_owner_idx').on(table.ownerTable, table.ownerId)],
+  (table) => [
+    index('file_attachments_owner_idx').on(table.ownerTable, table.ownerId),
+  ],
 );
 
 export type FileAttachment = typeof fileAttachments.$inferSelect;

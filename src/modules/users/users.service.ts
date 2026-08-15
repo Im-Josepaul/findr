@@ -10,17 +10,16 @@ export class UsersService {
     return `This action returns all users`;
   }
 
-  async createUser(input: CreateUserInput){
-    const user = await this.getUserByNumber({phoneNumber: input.phoneNumber})
-    if(user){
-      throw new ConflictException(`User with this number already exists.`)
+  async createUser(input: CreateUserInput) {
+    const user = await this.getUserByNumber({ phoneNumber: input.phoneNumber });
+    if (user) {
+      throw new ConflictException(`User with this number already exists.`);
     }
-    const result = await this.usersRepository.createUserByPhoneNumber(input)
+    const result = await this.usersRepository.createUserByPhoneNumber(input);
     return result;
   }
 
   async getUserByNumber(input: FindUserDBInput) {
-    return this.usersRepository.getUserByNumber(input)
+    return this.usersRepository.getUserByNumber(input);
   }
-
 }

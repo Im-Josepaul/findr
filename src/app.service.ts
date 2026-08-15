@@ -6,7 +6,7 @@ export class HealthService {
     return 'Findr API is healthy';
   }
 
-  healthMessage(input: {message: string}) {
+  healthMessage(input: { message: string }) {
     return `Findr API is healthy. Message: ${input.message}`;
   }
 }
