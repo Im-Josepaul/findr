@@ -21,7 +21,10 @@ export const notifications = pgTable(
     title: varchar('title', { length: 180 }).notNull(),
     body: text('body'),
     metadata: jsonb('metadata'),
+    channel: varchar('channel', { length: 20 }).default('in_app').notNull(),
+    recipientPhone: varchar('recipient_phone', { length: 20 }),
     isRead: boolean('is_read').default(false).notNull(),
+    sentAt: timestamp('sent_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true })
       .defaultNow()
       .notNull(),

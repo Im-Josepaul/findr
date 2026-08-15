@@ -6,22 +6,29 @@ import {
   uuid,
   varchar,
 } from 'drizzle-orm/pg-core';
-import { subCategories } from '../pre-set/subCategories';
+import { labours } from './labours';
 
-export const subCategoryLocations = pgTable(
-  'sub_category_locations',
+export const labourLocations = pgTable(
+  'labour_locations',
   {
     id: uuid('id').defaultRandom().primaryKey(),
-    subCategoryId: uuid('sub_category_id')
+
+    labourId: uuid('labour_id')
       .notNull()
-      .references(() => subCategories.id, { onDelete: 'cascade' }),
+      .references(() => labours.id, { onDelete: 'cascade' }),
+
     addressLine: varchar('address_line', { length: 255 }),
     city: varchar('city', { length: 120 }),
     state: varchar('state', { length: 120 }),
     country: varchar('country', { length: 120 }),
     postalCode: varchar('postal_code', { length: 30 }),
+
     latitude: numeric('latitude', { precision: 10, scale: 7 }),
     longitude: numeric('longitude', { precision: 10, scale: 7 }),
+    serviceRadiusKm: numeric('service_radius_km', { precision: 5, scale: 2 })
+      .default('10')
+      .notNull(),
+
     createdAt: timestamp('created_at', { withTimezone: true })
       .defaultNow()
       .notNull(),
@@ -30,9 +37,10 @@ export const subCategoryLocations = pgTable(
       .notNull(),
   },
   (table) => [
-    index('sub_category_locations_sub_category_id_idx').on(table.subCategoryId),
+    index('labour_locations_labour_id_idx').on(table.labourId),
+    index('labour_locations_lat_lng_idx').on(table.latitude, table.longitude),
   ],
 );
 
-export type SubCategoryLocation = typeof subCategoryLocations.$inferSelect;
-export type NewSubCategoryLocation = typeof subCategoryLocations.$inferInsert;
+export type LabourLocation = typeof labourLocations.$inferSelect;
+export type NewLabourLocation = typeof labourLocations.$inferInsert;
